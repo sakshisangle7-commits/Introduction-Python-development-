@@ -1,0 +1,32 @@
+import calendar
+
+reminders = []
+
+while True:
+    print("\n1. Show Calendar")
+    print("2. Add Reminder")
+    print("3. View Reminders")
+    print("4. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        year = int(input("Enter year: "))
+        month = int(input("Enter month: "))
+        print(calendar.month(year, month))
+
+    elif choice == "2":
+        date = input("Enter date: ")
+        reminder = input("Enter reminder: ")
+        reminders.append((date, reminder))
+        print("Reminder added!")
+
+    elif choice == "3":
+        for date, reminder in reminders:
+            print(date, "-", reminder)
+
+    elif choice == "4":
+        break
+
+    else:
+        print("Invalid choice")
